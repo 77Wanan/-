@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>中华非遗文化传承网 - 登录</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #F4A460;
+            --light-color: #FFF8DC;
+            --dark-color: #5D4037;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+            color: #333;
+            padding-top: 0;
+            margin: 0;
+        }
+        
+        /* 登录页全屏背景样式 */
+        #loginPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/id/1082/1920/1080') no-repeat center center;
+            background-size: cover;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 5%;
+        }
+        
+        .login-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .login-form h3 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-form h3 i {
+            margin-right: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .input-group-text {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        
+        .btn-login {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            width: 100%;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .text-center a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .text-center a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 原有网站样式 */
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--light-color) !important;
+        }
+        
+        .nav-link {
+            color: var(--light-color) !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1547981609-4b6bf67b7d52?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .footer a {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        
+        .carousel-item {
+            height: 500px;
+        }
+        
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+        }
+        
+        .carousel-caption {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .dropdown-menu {
+            background-color: var(--primary-color);
+        }
+        
+        .dropdown-item {
+            color: var(--light-color);
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+        }
+        
+        .sidebar {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .sidebar h4 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar a {
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 5px 0;
+        }
+        
+        .sidebar a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            #loginPage {
+                justify-content: center;
+                padding: 0 20px;
+            }
+            .login-form {
+                max-width: 100%;
+            }
+        }
+        #loginPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("登录.jpg") no-repeat center center;
+            background-size: cover;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 5%;
+        }
+
+        /* 新增创新功能样式 */
+        /* 音视频控制样式 */
+        .audio-control {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border-radius: 20px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* 剪纸DIY工具样式 */
+        #paperCuttingTool {
+            padding: 30px 0;
+        }
+        
+        .diy-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .tool-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+
+            justify-content: flex-end; /* 将颜色选择器和按钮靠右对齐 */
+            align-items: center; /* 垂直居中对齐 */
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .color-option.selected {
+            border-color: #333;
+           
+        }
+        
+        .canvas-container {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #cuttingCanvas {
+            width: 100%;
+            height: 400px;
+            background-color: #f9f9f9;
+        }
+        
+        .pattern-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .pattern-thumb {
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+        
+        .pattern-thumb.selected {
+            border-color: var(--primary-color);
+        }
+        
+        .pattern-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #f9f9f9;
+        }
+
+        
+/* 新增样式 */
+.color-options {
+    display: flex;
+    flex-wrap: nowrap; /* 防止换行 */
+    justify-content: flex-start; /* 左对齐 */
+    align-items: center; /* 垂直居中 */
+}
+
+
+/* 修改后的非物质文化遗产名录样式 - 与热门非遗保持一致 */
+.heritage-sidebar {
+    background-color: var(--light-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    margin-top: 132px;
+    text-align: center;
+}
+
+.heritage-sidebar h4 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.heritage-sidebar ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.heritage-sidebar li {
+    margin-bottom: 10px;
+}
+
+.heritage-sidebar a {
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: color 0.3s;
+    display: block;
+    padding: 5px 0;
+}
+
+.heritage-sidebar a:hover {
+    color: var(--secondary-color);
+    padding-left: 5px;
+}
+
+/* 新增传承人版面样式 */
+#inheritorsSection {
+    padding: 30px 0;
+    margin-bottom: 40px;
+}
+
+.inheritor-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 30px;
+    height: 100%;
+}
+
+.inheritor-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.inheritor-img {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.inheritor-info {
+    padding: 20px;
+}
+
+.inheritor-name {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.inheritor-craft {
+    color: var(--secondary-color);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.inheritor-desc {
+    color: var(--dark-color);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.inheritor-achievements {
+    background-color: var(--light-color);
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.achievement-title {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.achievement-list {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.achievement-list li {
+    margin-bottom: 5px;
+}
+
+/* 关于我们版面样式 */
+#aboutUsSection {
+    padding: 30px 0;
+    margin-bottom: 40px;
+}
+
+.about-content {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.about-text {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-highlight {
+    background-color: var(--light-color);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 25px;
+}
+
+.team-member {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.team-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--accent-color);
+}
+
+.team-name {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.team-role {
+    color: var(--secondary-color);
+    font-style: italic;
+}
+
+/* 非遗资讯板块样式 */
+#newsSection {
+    padding: 30px 0;
+    margin-bottom: 40px;
+}
+
+.news-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.news-date {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary-color);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.news-date .day {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.news-date .month {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.news-category {
+    font-size: 0.75rem;
+}
+
+.hot-news-item {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.hot-news-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.hot-news-item h6 a {
+    color: var(--dark-color);
+    transition: color 0.3s;
+}
+
+.hot-news-item h6 a:hover {
+    color: var(--primary-color);
+}
+
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    transition: background-color 0.3s;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.list-group-item h6 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.list-group-item p {
+    color: var(--dark-color);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.sidebar {
+    background-color: var(--light-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.sidebar h4 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+}
+
+.sidebar a {
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: color 0.3s;
+    display: block;
+    padding: 5px 0;
+}
+
+.sidebar a:hover {
+    color: var(--secondary-color);
+    padding-left: 5px;
+}
+</style>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="loginPage">
+        <div class="login-form">
+            <h3><i class="fas fa-dragon"></i> 用户登录</h3>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername" class="form-label">账号</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control" id="loginUsername" placeholder="请输入账号" required>
+                    </div>
+                    <div class="error-message" id="usernameError">请输入正确的账号</div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">密码</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="请输入密码" required>
+                    </div>
+                    <div class="error-message" id="passwordError">请输入正确的密码</div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">
+                            记住我
+                        </label>
+                    </div>
+                    <a href="#" class="text-decoration-none">忘记密码？</a>
+                </div>
+                <button type="submit" class="btn btn-login">登录</button>
+                <div class="text-center mt-3">
+                    <p class="mb-0">还没有账号？ <a href="#">立即注册</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 网站内容 -->
+    <div id="websiteContent" style="display: none;">
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-dragon me-2"></i>中华非遗文化传承网
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">首页</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                非遗项目
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#paper-cutting">剪纸艺术</a></li>
+                                <li><a class="dropdown-item" href="#shadow-puppetry">皮影戏</a></li>
+                                <li><a class="dropdown-item" href="#kite-making">风筝制作</a></li>
+                                <li><a class="dropdown-item" href="#porcelain">景德镇瓷器</a></li>
+                                <li><a class="dropdown-item" href="#tea-ceremony">茶道文化</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#newsSection">非遗资讯</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inheritorsSection">非遗传承人</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#paperCuttingTool">互动体验</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#aboutUsSection">关于我们</a>
+                        </li>
+                    </ul>
+                    <!-- 登录状态显示 -->
+                    <div class="d-flex align-items-center me-3" id="userInfo">
+                        <i class="fas fa-user-circle me-2"></i>
+                        <span id="loginUsernameDisplay"></span>
+                        <button class="btn btn-outline-light ms-3" id="logoutBtn">退出登录</button>
+                    </div>
+                    <form class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="搜索非遗项目">
+                        <button class="btn btn-outline-light" type="submit">搜索</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 轮播图 -->
+        <div id="culturalCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#culturalCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#culturalCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#culturalCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="../非遗/图片/传统工艺1.jpg" class="d-block w-100" alt="非遗文化">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h3>传承千年文化</h3>
+                        <p>非物质文化遗产是中华民族智慧的结晶，承载着丰富的历史文化信息</p>
+                    </div>
+                    <!-- 音频控制 - 新增 -->
+                    <div class="audio-control">
+                        <i class="fas fa-music"></i>
+                        <audio id="carouselAudio1" loop>
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        </audio>
+                        <button class="btn btn-sm btn-light" id="toggleAudio1">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../非遗/图片/传2.jpg" class="d-block w-100" alt="传统工艺">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h3>精湛传统工艺</h3>
+                        <p>每一件非遗作品都凝聚着匠人的心血与智慧</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../非遗/图片/守护文化根脉.jpg" class="d-block w-100" alt="文化传承">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h3>守护文化根脉</h3>
+                        <p>让我们共同守护这些珍贵的非物质文化遗产</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#culturalCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#culturalCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <!-- 左侧边栏 -->
+                <div class="col-lg-3">
+                    <!-- 修改后的非物质文化遗产名录 -->
+                    <div class="heritage-sidebar">
+                        <h4>国家级非遗名录</h4>
+                        <ul>
+                            <li><a href="#">传统音乐</a></li>
+                            <li><a href="#">传统戏剧</a></li>
+                            <li><a href="#">传统美术</a></li>
+                            <li><a href="#">传统技艺</a></li>
+                            <li><a href="#">传统医药</a></li>
+                            <li><a href="#">民间文学</a></li>                            
+                            <li><a href="#">民俗、曲艺</a></li>
+                            <li><a href="#">传统体育、游艺与杂技</a></li>                            
+                        </ul>
+                    </div>
+                    
+                    <!-- 热门非遗 -->
+                    <div class="sidebar">
+                        <h4>热门非遗</h4>
+                        <ul>
+                            <li><a href="#">珠算</a></li>
+                            <li><a href="#">京剧艺术</a></li>
+                            <li><a href="#">中医针灸</a></li>
+                            <li><a href="#">中国书法</a></li>
+                            <li><a href="#">中国篆刻</a></li>
+                            <li><a href="#">端午节习俗</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 主要内容区 -->
+                <div class="col-lg-9" id="IntangibleCulturalHeritage">
+                    <h2 class="section-title">精选非遗项目</h2>
+                    
+                    <div class="row">
+                        <!-- 非遗项目1: 剪纸艺术 -->
+                        <div class="col-md-6 col-lg-4" id="paper-cutting">
+                            <div class="card">
+                                <img src="../非遗/图片/剪纸.jpg" class="card-img-top" alt="剪纸艺术">
+                                <div class="card-body">
+                                    <h5 class="card-title">剪纸艺术</h5>
+                                    <p class="card-text">剪纸是中国最古老的民间艺术之一，已有1500多年历史。</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#paperCuttingModal">了解更多</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 非遗项目2: 皮影戏 -->
+                        <div class="col-md-6 col-lg-4" id="shadow-puppetry">
+                            <div class="card">
+                                <img src="../非遗/图片/皮影戏.jpg" class="card-img-top" alt="皮影戏">
+                                <div class="card-body">
+                                    <h5 class="card-title">皮影戏</h5>
+                                    <p class="card-text">皮影戏是一种以兽皮或纸板做成的人物剪影表演故事的民间戏剧。</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#shadowPuppetryModal">了解更多</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 非遗项目3: 风筝制作 -->
+                        <div class="col-md-6 col-lg-4" id="kite-making">
+                            <div class="card">
+                                <img src="../非遗/图片/风筝.jpg" class="card-img-top" alt="风筝制作">
+                                <div class="card-body">
+                                    <h5 class="card-title">风筝制作</h5>
+                                    <p class="card-text">风筝制作技艺在中国已有2000多年历史，是传统手工艺的杰出代表。</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kiteMakingModal">了解更多</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 非遗项目4: 景德镇瓷器 -->
+                        <div class="col-md-6 col-lg-4" id="porcelain">
+                            <div class="card">
+                                <img src="../非遗/图片/景德镇.jpg" class="card-img-top" alt="景德镇瓷器">
+                                <div class="card-body">
+                                    <h5 class="card-title">景德镇瓷器</h5>
+                                    <p class="card-text">景德镇瓷器以"白如玉、明如镜、薄如纸、声如磬"的独特风格享誉世界。</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#porcelainModal">了解更多</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 非遗项目5: 茶道文化 -->
+                        <div class="col-md-6 col-lg-4" id="tea-ceremony">
+                            <div class="card">
+                                <img src="../非遗/图片/茶道.jpg" class="card-img-top" alt="茶道文化">
+                                <div class="card-body">
+                                    <h5 class="card-title">茶道文化</h5>
+                                    <p class="card-text">中国茶道融合了哲学、伦理、道德，通过品茶来修身养性、品味人生。</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#teaCeremonyModal">了解更多</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 非遗项目6: 古琴艺术 -->
+                        <div class="col-md-6 col-lg-4" id="guqin-art">
+                            <div class="card">
+                                <img src="../非遗/图片/古琴.jpg" class="card-img-top" alt="古琴艺术">
+                                <div class="card-body">
+                                    <h5 class="card-title">古琴艺术</h5>
+                                    <p class="card-text">古琴是中国最古老的弹拨乐器之一，承载着"琴棋书画"的文化精髓，其演奏艺术与琴曲蕴含着深厚的哲学意境。</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#guqinArtModal">了解更多</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 非遗资讯板块 -->
+<section id="newsSection">
+    <h2 class="section-title">非遗资讯</h2>
+    <p class="text-center mb-4">了解最新的非物质文化遗产保护动态、传承活动和文化交流信息</p>
+    
+    <div class="row">
+        <!-- 资讯分类和热门资讯侧边栏 -->
+        <div class="col-lg-4">
+            <!-- 资讯分类 -->
+            <div class="sidebar mb-4">
+                <h4>资讯分类</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-newspaper me-2"></i> 全部资讯</a></li>
+                    <li><a href="#"><i class="fas fa-landmark me-2"></i> 政策动态</a></li>
+                    <li><a href="#"><i class="fas fa-users me-2"></i> 传承故事</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt me-2"></i> 活动报道</a></li>
+                    <li><a href="#"><i class="fas fa-globe me-2"></i> 国际交流</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt me-2"></i> 保护成果</a></li>
+                    <li><a href="#"><i class="fas fa-gift me-2"></i> 节庆活动</a></li>
+                </ul>
+            </div>
+            
+            <!-- 热门资讯 -->
+            <div class="sidebar">
+                <h4>热门资讯</h4>
+                <div class="hot-news-item mb-3">
+                    <h6><a href="#" class="text-decoration-none">非遗数字化保护平台正式上线</a></h6>
+                    <small class="text-muted"><i class="fas fa-eye me-1"></i> 2034 浏览</small>
+                </div>
+                <div class="hot-news-item mb-3">
+                    <h6><a href="#" class="text-decoration-none">年轻一代如何接棒非遗传承</a></h6>
+                    <small class="text-muted"><i class="fas fa-eye me-1"></i> 1876 浏览</small>
+                </div>
+                <div class="hot-news-item mb-3">
+                    <h6><a href="#" class="text-decoration-none">非遗产品走俏文创市场</a></h6>
+                    <small class="text-muted"><i class="fas fa-eye me-1"></i> 1654 浏览</small>
+                </div>
+                <div class="hot-news-item">
+                    <h6><a href="#" class="text-decoration-none">传统技艺在现代生活中的应用</a></h6>
+                    <small class="text-muted"><i class="fas fa-eye me-1"></i> 1521 浏览</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-8">
+            <h4 class="mb-4">最新资讯</h4>
+            <!-- 资讯列表 -->
+            <div class="list-group mb-4">
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗保护专项资金管理办法修订发布</h6>
+                        <small class="text-muted">3天前</small>
+                    </div>
+                    <p class="mb-1">新办法进一步规范了非遗保护专项资金的使用和管理，提高资金使用效益...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">传统工艺振兴计划取得显著成效</h6>
+                        <small class="text-muted">5天前</small>
+                    </div>
+                    <p class="mb-1">各地传统工艺项目在保护中发展，在发展中创新，涌现出一批优秀案例...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗传承人研修培训计划启动</h6>
+                        <small class="text-muted">1周前</small>
+                    </div>
+                    <p class="mb-1">旨在提升非遗传承人的传承能力和创新水平，培养复合型传承人才...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗与旅游融合发展论坛在京举行</h6>
+                        <small class="text-muted">1周前</small>
+                    </div>
+                    <p class="mb-1">探讨非遗与旅游深度融合的发展路径和创新模式，推动文旅融合发展...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗保护法实施情况调研报告发布</h6>
+                        <small class="text-muted">2周前</small>
+                    </div>
+                    <p class="mb-1">全面总结非遗保护法实施以来的成效、问题和改进建议...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">传统医药非遗项目保护成果显著</h6>
+                        <small class="text-muted">2周前</small>
+                    </div>
+                    <p class="mb-1">中医药传统技艺和知识得到系统性保护和传承发展...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗进社区活动惠及百万群众</h6>
+                        <small class="text-muted">3周前</small>
+                    </div>
+                    <p class="mb-1">各地开展形式多样的非遗进社区活动，让非遗融入百姓日常生活...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗创意设计大赛获奖作品展</h6>
+                        <small class="text-muted">3周前</small>
+                    </div>
+                    <p class="mb-1">展示传统工艺与现代设计相结合的创新成果，推动非遗创造性转化...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗保护国际研讨会在沪召开</h6>
+                        <small class="text-muted">1月前</small>
+                    </div>
+                    <p class="mb-1">来自全球的专家学者共商非遗保护大计，分享各国保护经验...</p>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">非遗传承人认定管理办法修订</h6>
+                        <small class="text-muted">1月前</small>
+                    </div>
+                    <p class="mb-1">进一步完善非遗传承人认定标准和程序，加强传承人队伍建设...</p>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 资讯卡片 -->
+    <h4 class="mt-5 mb-4">精选资讯</h4>
+    <div class="row">
+        <!-- 资讯1 -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card news-card h-100">
+                <div class="position-relative">
+                    <img src="../非遗/图片/第六批国家级非遗代表性传承人的通知.jpg" class="card-img-top" alt="非遗保护新闻">
+                    <div class="news-date">
+                        <span class="day">15</span>
+                        <span class="month">6月</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <span class="news-category badge bg-primary mb-2">政策动态</span>
+                    <h5 class="card-title">国家级非遗代表性项目新增名录公布</h5>
+                    <p class="card-text">文化和旅游部近日公布了新一批国家级非物质文化遗产代表性项目名录，共有108个项目入选...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted"><i class="fas fa-eye me-1"></i> 1258 浏览</small>
+                        <a href="#" class="btn btn-sm btn-outline-primary">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 资讯2 -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card news-card h-100">
+                <div class="position-relative">
+                    <img src="../非遗/图片/非遗进校园活动.jpg" class="card-img-top" alt="非遗活动">
+                    <div class="news-date">
+                        <span class="day">08</span>
+                        <span class="month">6月</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <span class="news-category badge bg-success mb-2">活动报道</span>
+                    <h5 class="card-title">"非遗进校园"活动在全国各地展开</h5>
+                    <p class="card-text">为弘扬中华优秀传统文化，各地纷纷开展"非遗进校园"活动，让青少年近距离感受非遗魅力...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted"><i class="fas fa-eye me-1"></i> 892 浏览</small>
+                        <a href="#" class="btn btn-sm btn-outline-primary">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 资讯3 -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card news-card h-100">
+                <div class="position-relative">
+                    <img src="../非遗/图片/90后剪纸传承人的创新之路.jpg" class="card-img-top" alt="传承人故事">
+                    <div class="news-date">
+                        <span class="day">02</span>
+                        <span class="month">6月</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <span class="news-category badge bg-warning mb-2">传承故事</span>
+                    <h5 class="card-title">90后剪纸传承人的创新之路</h5>
+                    <p class="card-text">年轻的剪纸传承人将传统技艺与现代设计相结合，让古老的剪纸艺术焕发新的生机...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted"><i class="fas fa-eye me-1"></i> 1563 浏览</small>
+                        <a href="#" class="btn btn-sm btn-outline-primary">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+                     <!-- 新增传承人版面 -->
+                    <section id="inheritorsSection">
+                        <h2 class="section-title">非遗传承人</h2>
+                        <p class="text-center mb-4">这些传承人是非物质文化遗产的守护者，他们用毕生精力传承和发展着这些珍贵的文化瑰宝。</p>
+                        
+                        <div class="row">
+                            <!-- 传承人1 -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="inheritor-card">
+                                    <img src="../非遗/图片/非遗剪纸传承人张秀芳.jpg" class="inheritor-img" alt="剪纸传承人">
+                                    <div class="inheritor-info">
+                                        <h4 class="inheritor-name">张秀芳</h4>
+                                        <p class="inheritor-craft">剪纸艺术传承人</p>
+                                        <p class="inheritor-desc">张秀芳是国家级非物质文化遗产剪纸项目代表性传承人，从事剪纸艺术60余年，作品多次在国内外展出并获奖。</p>
+                                        <div class="inheritor-achievements">
+                                            <p class="achievement-title">主要成就：</p>
+                                            <ul class="achievement-list">
+                                                <li>国家级非遗传承人</li>
+                                                <li>作品被国家博物馆收藏</li>
+                                                <li>出版《中国剪纸艺术》专著</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 传承人2 -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="inheritor-card">
+                                    <img src="../非遗/图片/非遗皮影戏传承人齐永衡.jpg" class="inheritor-img" alt="皮影戏传承人">
+                                    <div class="inheritor-info">
+                                        <h4 class="inheritor-name">齐永衡</h4>
+                                        <p class="inheritor-craft">皮影戏传承人</p>
+                                        <p class="inheritor-desc">齐永衡是第二批国家级非物质文化遗产项目皮影戏（唐山皮影戏）代表性传承人，出身河北昌黎皮影世家。</p>
+                                        <div class="inheritor-achievements">
+                                            <p class="achievement-title">主要成就：</p>
+                                            <ul class="achievement-list">
+                                                <li>国家级非遗传承人</li>
+                                                <li>独创"捻杆""分杆"技法</li>
+                                                <li>2018年获中国木偶皮影艺术学会终身成就奖</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 传承人3 -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="inheritor-card">
+                                    <img src="../非遗/图片/非遗景德镇瓷器传承人李文跃.jpg" class="inheritor-img" alt="陶瓷传承人">
+                                    <div class="inheritor-info">
+                                        <h4 class="inheritor-name">李文跃</h4>
+                                        <p class="inheritor-craft">景德镇瓷器传承人</p>
+                                        <p class="inheritor-desc">李文跃是第一批国家级非物质文化遗产项目景德镇手工制瓷技艺（粉彩）代表性传承人。</p>
+                                        <div class="inheritor-achievements">
+                                            <p class="achievement-title">主要成就：</p>
+                                            <ul class="achievement-list">
+                                                <li>国家级工艺美术大师</li>
+                                                <li>创立"粉墨彩瓷"装饰风格</li>
+                                                <li>2004年出版专著有国家“十五”规划重点出版图书《景德镇粉彩瓷绘艺术》教材</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 传承人4 -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="inheritor-card">
+                                    <img src="../非遗/图片/非遗茶道传承人叶启桐.jpg" class="inheritor-img" alt="茶道传承人">
+                                    <div class="inheritor-info">
+                                        <h4 class="inheritor-name">叶启桐</h4>
+                                        <p class="inheritor-craft">茶道文化传承人</p>
+                                        <p class="inheritor-desc">叶启桐是首批国家级非物质文化遗产武夷岩茶（大红袍）制作技艺代表性传承人。</p>
+                                        <div class="inheritor-achievements">
+                                            <p class="achievement-title">主要成就：</p>
+                                            <ul class="achievement-list">
+                                                <li>国家级茶艺大师</li>
+                                                <li>制定岩茶国家标准</li>
+                                                <li>代表作品《名山灵芽》</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 传承人5 -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="inheritor-card">
+                                    <img src="../非遗/图片/非遗古琴传承人赵家珍.jpg" class="inheritor-img" alt="古琴传承人">
+                                    <div class="inheritor-info">
+                                        <h4 class="inheritor-name">赵家珍</h4>
+                                        <p class="inheritor-craft">古琴艺术传承人</p>
+                                        <p class="inheritor-desc">赵家珍是中国古琴演奏者，第四批国家级非物质文化遗产古琴艺术代表性传承人。</p>
+                                        <div class="inheritor-achievements">
+                                            <p class="achievement-title">主要成就：</p>
+                                            <ul class="achievement-list">
+                                                <li>国家级非遗传承人</li>
+                                                <li>演奏《三秋》等专业性的古琴作品</li>
+                                                <li>《琴—赵家珍》获第十届美国独立音乐世界音乐最佳专辑奖</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 传承人6 -->
+                            <div class="col-md-6 col-lg-4">
+                                <div class="inheritor-card">
+                                    <img src="../非遗/图片/非遗风筝传承人孙贺.jpg" class="inheritor-img" alt="风筝制作传承人">
+                                    <div class="inheritor-info">
+                                        <h4 class="inheritor-name">孙贺</h4>
+                                        <p class="inheritor-craft">风筝制作传承人</p>
+                                        <p class="inheritor-desc">孙贺是风筝艺术家，国家级非物质文化遗产北京扎燕风筝制作技艺传承人。</p>
+                                        <div class="inheritor-achievements">
+                                            <p class="achievement-title">主要成就：</p>
+                                            <ul class="achievement-list">
+                                                <li>风筝艺术家</li>
+                                                <li>掌握北京传统风筝扎、糊、绘、放四门技艺</li>
+                                                <li>福寿双全（雏燕）、三多九如（瘦燕）、蛱蝶寻芳（比翼燕）</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 新增创新功能：剪纸DIY互动工具 -->
+                    <section id="paperCuttingTool">
+                        <h2 class="section-title">剪纸DIY体验</h2>
+                        <div class="diy-container">
+                            <p class="text-center mb-4">选择剪纸图案，尝试在线涂色创作，体验传统剪纸艺术的魅力！</p>
+                            
+                            <div class="pattern-options">
+                                <div class="pattern-thumb selected" data-pattern="flower">
+                                    <img src="../非遗/图片/剪纸图案1.jpg" alt="花卉图案">
+                                </div>
+                                <div class="pattern-thumb" data-pattern="animal">
+                                    <img src="../非遗/图片/剪纸图案2.jpg" alt="动物图案">
+                                </div>
+                                <div class="pattern-thumb" data-pattern="character">
+                                    <img src="../非遗/图片/剪纸图案3.jpg" alt="人物图案">
+                                </div>
+                                <div class="pattern-thumb" data-pattern="symbol">
+                                    <img src="../非遗/图片/剪纸图案4.jpg" alt="吉祥符号">
+                                </div>
+                            </div>
+                            
+                            <div class="tool-controls">
+                                <div>
+                                    <label class="form-label me-2">颜色选择：</label>
+                                    <div class="color-options">
+                                    <div class="color-option selected" style="background-color: #e74c3c;" data-color="#e74c3c"></div>
+                                    <div class="color-option" style="background-color: #3498db;" data-color="#3498db"></div>
+                                    <div class="color-option" style="background-color: #2ecc71;" data-color="#2ecc71"></div>
+                                    <div class="color-option" style="background-color: #f1c40f;" data-color="#f1c40f"></div>
+                                    <div class="color-option" style="background-color: #9b59b6;" data-color="#9b59b6"></div>
+                                    <div class="color-option" style="background-color: #34495e;" data-color="#34495e"></div>
+                                </div>
+                                </div>
+                                
+                                <div class="ms-auto">
+                                    <button class="btn btn-sm btn-secondary" id="clearCanvas">清除</button>
+                                </div>
+                            </div>
+                            
+                            <div class="canvas-container">
+                                <canvas id="cuttingCanvas"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 新增关于我们版面 -->
+                    <section id="aboutUsSection">
+                        <h2 class="section-title">关于我们</h2>
+                        <div class="about-content">
+                            <div class="about-text">
+                                <p>中华非遗文化传承网成立于2010年，是一个致力于保护、传承和推广中国非物质文化遗产的专业平台。我们汇聚了全国各地的非遗项目、传承人和文化爱好者，共同守护这些珍贵的文化瑰宝。</p>
+                                
+                                <p>我们的使命是通过数字化手段记录和传播非物质文化遗产，让更多人了解、认识和喜爱中国传统文化。我们相信，只有让传统文化活在当下，才能真正实现传承与发展。</p>
+                            </div>
+                            
+                            <div class="about-highlight">
+                                <h4><i class="fas fa-bullseye me-2"></i>我们的愿景</h4>
+                                <p>成为国内领先的非物质文化遗产保护与传承平台，让每一项非遗技艺都能找到新的生命力，让每一位传承人都能得到应有的尊重和支持。</p>
+                            </div>
+                            
+                            <div class="about-highlight">
+                                <h4><i class="fas fa-tasks me-2"></i>我们的工作</h4>
+                                <ul>
+                                    <li>建立完整的非遗项目数据库</li>
+                                    <li>记录和整理传承人的技艺和经验</li>
+                                    <li>开展非遗文化普及和教育活动</li>
+                                    <li>搭建传承人与学习者的交流平台</li>
+                                    <li>推动非遗技艺的创新与发展</li>
+                                </ul>
+                            </div>
+                            
+                            <h4 class="mt-5 mb-4">我们的团队</h4>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="team-member">
+                                        <img src="../非遗/图片/乌萨奇.jpg" class="team-img" alt="团队负责人">
+                                        <h5 class="team-name">ZL</h5>
+                                        <p class="team-role">总负责人</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="team-member">
+                                        <img src="../非遗/图片/吉伊.jpg" class="team-img" alt="技术总监">
+                                        <h5 class="team-name">HMY</h5>
+                                        <p class="team-role">技术总监</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="team-member">
+                                        <img src="../非遗/图片/小八.jpg" class="team-img" alt="内容总监">
+                                        <h5 class="team-name">YSH</h5>
+                                        <p class="team-role">内容总监</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <h5>关于我们</h5>
+                        <p>中华非遗文化传承网致力于保护、传承和推广中国非物质文化遗产，让更多人了解并爱上这些珍贵的文化瑰宝。</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-weixin"></i></a>
+                            <a href="#"><i class="fab fa-weibo"></i></a>
+                            <a href="#"><i class="fab fa-qq"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <h5>快速链接</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#">首页</a></li>
+                            <li><a href="#IntangibleCulturalHeritage">非遗项目</a></li>
+                            <li><a href="#paperCuttingTool">互动体验</a></li>
+                            <li><a href="#newsSection">非遗资讯</a></li>
+                            <li><a href="#inheritorsSection">传承人</a></li>
+                            <li><a href="#aboutUsSection">关于我们</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <h5>联系我们</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-map-marker-alt me-2"></i> 武汉市江夏区非遗文化中心</li>
+                            <li><i class="fas fa-phone me-2"></i> 010-12345678</li>
+                            <li><i class="fas fa-envelope me-2"></i> info@ichchina.org</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <div class="text-center">
+                    <p>&copy; 2023 中华非遗文化传承网. 保留所有权利.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- 所有模态框（增加了视频内容） -->
+        <!-- 模态框 - 剪纸艺术 -->
+        <div class="modal fade" id="paperCuttingModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">剪纸艺术</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        
+                        
+                        <img src="../非遗/图片/剪纸2.jpg" class="img-fluid mb-3" alt="剪纸艺术">
+                        <h6>背景故事</h6>
+                        <p>剪纸艺术起源于南北朝时期，最初用于宗教仪式和祭祀活动。唐代以后，剪纸逐渐发展成为装饰艺术，广泛应用于节日庆典和日常生活中。剪纸作品多以吉祥图案、民间故事和日常生活为题材。</p>
+                        <h6>特点</h6>
+                        <p>剪纸艺术具有构图饱满、造型夸张、线条简练、色彩鲜艳的特点。剪纸技法主要有阳刻、阴刻、阴阳结合等。不同地区的剪纸风格各异，形成了鲜明的地方特色。</p>
+                        <h6>影响与作用</h6>
+                        <p>剪纸艺术不仅是中国民间美术的重要组成部分，也是研究中国传统文化、民俗风情的重要资料。它承载着人们对美好生活的向往和祝福，具有很高的艺术价值和文化价值。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模态框 - 皮影戏 -->
+        <div class="modal fade" id="shadowPuppetryModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">皮影戏</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- 新增视频内容 -->
+                        <div class="ratio ratio-16x9 mb-3">
+                            <video controls>
+                                <source src="皮影戏.mp4" type="video/mp4">
+                                您的浏览器不支持视频播放
+                            </video>
+                        </div>
+                        
+                        <img src="../非遗/图片/皮影戏2.jpg" class="img-fluid mb-3" alt="皮影戏">
+                        <h6>背景故事</h6>
+                        <p>皮影戏起源于西汉时期，据传汉武帝因思念已故的李夫人，命方士用纸张剪成李夫人的形象，在灯影下表演，以慰思念之情。宋代是皮影戏的鼎盛时期，成为民间重要的娱乐形式。</p>
+                        <h6>特点</h6>
+                        <p>皮影戏是一种集绘画、雕刻、文学、音乐、表演于一体的综合性艺术。皮影人物造型夸张、色彩艳丽，表演时配以地方戏曲唱腔和乐器伴奏，具有浓厚的地方特色。</p>
+                        <h6>影响与作用</h6>
+                        <p>皮影戏被誉为"电影始祖"，对后来的戏剧、电影艺术产生了深远影响。它不仅是一种娱乐形式，也是传播历史文化、道德教化的重要载体，具有很高的艺术价值和历史价值。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 其他模态框保持不变 -->
+        <div class="modal fade" id="kiteMakingModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">风筝制作</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../非遗/图片/风筝2.jpg" class="img-fluid mb-3" alt="风筝制作">
+                        <h6>背景故事</h6>
+                        <p>风筝起源于中国东周春秋时期，相传墨翟以木头制成木鸟，是人类最早的风筝。后来鲁班用竹子改进材质，直至东汉期间，蔡伦改进造纸术后，才开始以纸做风筝，称为"纸鸢"。</p>
+                        <h6>特点</h6>
+                        <p>风筝制作技艺包括扎、糊、绘、放四个环节。中国风筝造型多样，有动物、人物、器物等，色彩鲜艳，图案吉祥。不同地区的风筝风格各异，如北京沙燕风筝、潍坊龙头蜈蚣风筝等。</p>
+                        <h6>影响与作用</h6>
+                        <p>风筝不仅是一种娱乐工具，也曾用于军事通信、科学实验等。放风筝有益身心健康，能够锻炼身体、陶冶情操。风筝文化传播到世界各地，成为中外文化交流的桥梁。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="porcelainModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">景德镇瓷器</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../非遗/图片/陶瓷2.jpg" class="img-fluid mb-3" alt="景德镇瓷器">
+                        <h6>背景故事</h6>
+                        <p>景德镇制瓷历史悠久，始于汉代，兴于宋元，盛于明清。宋代景德镇创烧的青白瓷，釉色介于青白之间，青中泛白、白中透青，享有"假玉器"的美称。明清时期，景德镇成为全国制瓷中心。</p>
+                        <h6>特点</h6>
+                        <p>景德镇瓷器以"白如玉、明如镜、薄如纸、声如磬"的独特风格著称。瓷器品种丰富，有青花、粉彩、玲珑、颜色釉等四大传统名瓷。制作工艺复杂，包括练泥、拉坯、印坯、利坯、画坯、施釉、烧窑等工序。</p>
+                        <h6>影响与作用</h6>
+                        <p>景德镇瓷器通过丝绸之路远销海外，对世界陶瓷艺术产生了深远影响。它不仅是实用器物，更是艺术品，承载着深厚的文化内涵和审美价值，是中国文化的重要象征。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="teaCeremonyModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">茶道文化</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../非遗/图片/茶2.jpg" class="img-fluid mb-3" alt="茶道文化">
+                        <h6>背景故事</h6>
+                        <p>中国是茶的故乡，茶文化源远流长。唐代陆羽著《茶经》，系统总结了茶叶生产、饮用的经验，提出了精行俭德的茶道精神。宋代茶道更加精致，形成了点茶、斗茶等茶艺形式。明清时期，泡茶法成为主流。</p>
+                        <h6>特点</h6>
+                        <p>中国茶道强调"精行俭德"的精神追求，注重环境、礼仪、茶具、水质、冲泡技巧等方面的和谐统一。不同地区的茶道风格各异，如潮汕工夫茶、四川盖碗茶、北京大碗茶等，各具特色。</p>
+                        <h6>影响与作用</h6>
+                        <p>茶道不仅是品茶的艺术，更是修身养性的方式。它融合了哲学、伦理、审美，体现了中国人"和静怡真"的生活理念。茶道文化传播到日本、韩国等地，形成了各具特色的茶道体系。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal fade" id="guqinArtModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">古琴艺术</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../非遗/图片/古琴2.jpg" class="img-fluid mb-3" alt="古琴文化">
+                        <h6>背景故事</h6>
+                        <p>古琴是中国最古老的弹拨乐器之一，距今已有三千多年历史，被誉为"国乐之父"。相传伏羲削桐为琴，初为五弦，后周文王、周武王各增一弦，形成七弦之制。历代文人雅士皆以琴为伴，将其视为修身养性的重要载体。</p>
+                        <h6>特点</h6>
+                        <p>古琴音色深沉悠远、清越空灵，蕴含"中和"之美。其演奏讲究"指与心合"，技法丰富，包括泛音、按音、散音等，能表现天地人三才之道。琴曲题材广泛，既有描绘自然景致的《流水》《平沙落雁》，也有抒发情志的《广陵散》《梅花三弄》。</p>
+                        <h6>影响与作用</h6>
+                        <p>古琴文化融合了哲学、文学、美学等多重内涵，体现了中国人"天人合一"的宇宙观。2003年，中国古琴艺术被联合国教科文组织列入"人类口述和非物质遗产代表作"。它不仅是音乐艺术的瑰宝，更是中华传统文化精神的象征。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 登录逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            // 模拟用户数据
+            const validUser = {
+                username: "user",
+                password: "123456"
+            };
+
+            // 登录表单提交
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                const usernameError = document.getElementById('usernameError');
+                const passwordError = document.getElementById('passwordError');
+                
+                // 验证账号密码
+                let isValid = true;
+                if (username !== validUser.username) {
+                    usernameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    usernameError.style.display = 'none';
+                }
+                
+                if (password !== validUser.password) {
+                    passwordError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    passwordError.style.display = 'none';
+                }
+                
+                // 验证通过，显示网站内容
+                if (isValid) {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('websiteContent').style.display = 'block';
+                    document.getElementById('loginUsernameDisplay').textContent = username;
+                    
+                    // 存储登录状态
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', username);
+                    
+                    // 初始化剪纸工具
+                    initPaperCuttingTool();
+                }
+            });
+
+            // 退出登录
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                document.getElementById('websiteContent').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+                loginForm.reset();
+            });
+
+            // 页面加载时检查登录状态
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('websiteContent').style.display = 'block';
+                document.getElementById('loginUsernameDisplay').textContent = localStorage.getItem('username');
+                
+                // 初始化剪纸工具
+                initPaperCuttingTool();
+            }
+
+            // 轮播图音频控制 - 新增功能
+            const audioElement = document.getElementById('carouselAudio1');
+            const audioToggle = document.getElementById('toggleAudio1');
+            const audioIcon = audioToggle.querySelector('i');
+            
+            audioToggle.addEventListener('click', function() {
+                if (audioElement.paused) {
+                    audioElement.play();
+                    audioIcon.classList.remove('fa-volume-mute');
+                    audioIcon.classList.add('fa-volume-up');
+                } else {
+                    audioElement.pause();
+                    audioIcon.classList.remove('fa-volume-up');
+                    audioIcon.classList.add('fa-volume-mute');
+                }
+            });
+
+            // 原有网站交互逻辑
+            var myCarousel = document.querySelector('#culturalCarousel');
+            if (myCarousel) {
+                var carousel = new bootstrap.Carousel(myCarousel, {
+                    interval: 5000,
+                    wrap: true
+                });
+            }
+            
+            var cards = document.querySelectorAll('.card');
+            cards.forEach(function(card) {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            var navLinks = document.querySelectorAll('.nav-link, .dropdown-item');
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        var targetId = this.getAttribute('href');
+                        var targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+
+        // 剪纸DIY工具功能实现 - 新增创新功能
+        function initPaperCuttingTool() {
+            const canvas = document.getElementById('cuttingCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置canvas尺寸
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // 状态变量
+            let isDrawing = false;
+            let currentColor = '#e74c3c';
+            let currentPattern = 'flower';
+            let patterns = {
+                flower: '../非遗/图片/剪纸图案1.jpg',
+                animal: '../非遗/图片/剪纸图案2.jpg',
+                character: '../非遗/图片/剪纸图案3.jpg',
+                symbol: '../非遗/图片/剪纸图案4.jpg'
+            };
+            
+            // 加载图案
+            let patternImage = new Image();
+            patternImage.src = patterns[currentPattern];
+            patternImage.onload = function() {
+                drawPattern();
+            };
+            
+            // 绘制图案
+            function drawPattern() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                // 绘制半透明的图案作为参考
+                ctx.globalAlpha = 0.3;
+                ctx.drawImage(patternImage, 
+                    (canvas.width - 300) / 2, 
+                    (canvas.height - 300) / 2, 
+                    300, 300);
+                ctx.globalAlpha = 1;
+            }
+            
+            // 颜色选择
+            const colorOptions = document.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    currentColor = this.getAttribute('data-color');
+                });
+            });
+            
+            // 图案选择
+            const patternThumbs = document.querySelectorAll('.pattern-thumb');
+            patternThumbs.forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    patternThumbs.forEach(t => t.classList.remove('selected'));
+                    this.classList.add('selected');
+                    currentPattern = this.getAttribute('data-pattern');
+                    patternImage.src = patterns[currentPattern];
+                    patternImage.onload = drawPattern;
+                });
+            });
+            
+            // 绘图功能
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // 触摸屏支持
+            canvas.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const pos = getPosition(e.touches[0]);
+                startDrawing({offsetX: pos.x, offsetY: pos.y});
+            });
+            
+            canvas.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                const pos = getPosition(e.touches[0]);
+                draw({offsetX: pos.x, offsetY: pos.y});
+            });
+            
+            canvas.addEventListener('touchend', stopDrawing);
+            
+            function getPosition(touch) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: touch.clientX - rect.left,
+                    y: touch.clientY - rect.top
+                };
+            }
+            
+            function startDrawing(e) {
+                isDrawing = true;
+                ctx.beginPath();
+                ctx.moveTo(e.offsetX, e.offsetY);
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = currentColor;
+                ctx.lineCap = 'round';
+            }
+            
+            function draw(e) {
+                if (!isDrawing) return;
+                ctx.lineTo(e.offsetX, e.offsetY);
+                ctx.stroke();
+            }
+            
+            function stopDrawing() {
+                isDrawing = false;
+                ctx.closePath();
+            }
+            
+            // 清除画布
+            document.getElementById('clearCanvas').addEventListener('click', function() {
+                drawPattern();
+            });
+            
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCanvas.width = canvas.width;
+                tempCanvas.height = canvas.height;
+                tempCtx.drawImage(canvas, 0, 0);
+                
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+                
+                ctx.drawImage(tempCanvas, 0, 0, canvas.width, canvas.height);
+            });
+        }
+    </script>
+</body>
+</html>
